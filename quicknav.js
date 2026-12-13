@@ -1,7 +1,7 @@
 /* Quick-nav dock: jump to any homepage section, tracks the active one */
 (function(){
   var page=document.querySelector('.page');if(!page)return;
-  var S=[['Intro','.section-hero'],['About','.section-about'],['Work','.section-projects'],['Services','.section-services'],['Journey','.section-journey'],['Praise','.section-testimonials'],['FAQ','.section-faq']];
+  var S=[['Intro','.section-hero'],['About','.section-about'],['Work','.section-projects'],['Services','.section-services'],['Journey','.section-journey'],['Praise','.section-testimonials']];
   S=S.map(function(s){return{n:s[0],el:document.querySelector(s[1])}}).filter(function(s){return s.el&&s.el.offsetParent!==null});
   var pad=function(i){return (i<9?'0':'')+(i+1)};
   var nav=document.createElement('nav');nav.className='qn';nav.setAttribute('aria-label','Quick links');

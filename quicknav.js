@@ -51,6 +51,24 @@
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(update)}}
   page.addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+
+  /* top navbar + mobile menu + logo + CTA: same smooth jumps as the dock */
+  function jumpEl(el,toEnd){
+    var y=toEnd?page.scrollHeight:(function(){var f=S.filter(function(x){return x.el===el})[0];return f?targetY(f):Math.max(0,Math.round(el.getBoundingClientRect().top+page.scrollTop-70))})();
+    var ham=document.querySelector('.ham-navbar'),tg=document.querySelector('.two26-nav-toggle-btn');
+    if(ham&&tg&&getComputedStyle(ham).display!=='none'){tg.click()}
+    setTimeout(function(){
+      if(window.lenis&&lenis.scrollTo){try{lenis.scrollTo(y,{duration:1.6,easing:function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}});return}catch(e){}}
+      page.scrollTo({top:y,behavior:'smooth'});
+    },ham&&tg&&getComputedStyle(ham).display!=='none'?350:0);
+  }
+  var MAP={work:'.section-projects',services:'.section-services',about:'.section-about',journey:'.section-journey'};
+  function wire(a,fn,label){a.setAttribute('href',label);a.addEventListener('click',function(e){e.preventDefault();fn()})}
+  [].slice.call(document.querySelectorAll('.navbar-link-btn')).forEach(function(a){
+    var tn=a.querySelector('.navlink-text'),t=((tn&&tn.textContent)||'').trim().toLowerCase(),sel=MAP[t],el=sel&&document.querySelector(sel);
+    if(el)wire(a,function(){jumpEl(el)},'#'+t);
+  });
+  [].slice.call(document.querySelectorAll('.navbar-logo')).forEach(function(a){wire(a,function(){go(-1)},'#top')});
   update();
   setTimeout(function(){nav.classList.add('on');req()},1800);
 })();

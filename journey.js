@@ -191,9 +191,9 @@
     }
 
     /* ---- render (runs on every scrub update) ---- */
-    var state = { p: 0 }, curIdx = -1;
-    function navOn() { if (curIdx >= 0) navPaint(rgb(T[curIdx].fg), 'rgba(' + T[curIdx].bg.join(',') + ',.82)'); }
-    function navOff() { navPaint(''); }
+    var state = { p: 0 }, curIdx = -1, navLive = false;
+    function navOn() { navLive = true; if (curIdx >= 0) navPaint(rgb(T[curIdx].fg), 'rgba(' + T[curIdx].bg.join(',') + ',.82)'); }
+    function navOff() { navLive = false; navPaint(''); }
     var lastCam = -1;
     function render() {
       var p = state.p, pt = pDraw.getPointAtLength(p * len), pt2 = pDraw.getPointAtLength(Math.min(len, p * len + 26));
@@ -212,7 +212,7 @@
       var idx = 0;
       for (var j = 1; j < n; j++) if (p >= pS[j] - (pS[j] - pS[j - 1]) * .45) idx = j;
       if (idx !== curIdx) {
-        curIdx = idx; navPaint(rgb(T[idx].fg), 'rgba(' + T[idx].bg.join(',') + ',.82)'); idxEl.textContent = (idx < 10 ? '0' : '') + idx;
+        curIdx = idx; if (navLive) navPaint(rgb(T[idx].fg), 'rgba(' + T[idx].bg.join(',') + ',.82)'); idxEl.textContent = (idx < 10 ? '0' : '') + idx;
         cityEls.forEach(function (c) { c.classList.toggle('on', c.dataset.city === CITY[idx]); });
       }
     }

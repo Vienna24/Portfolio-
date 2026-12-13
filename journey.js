@@ -61,7 +61,7 @@
     [svg, L_stars, L_ghost, L_sky, odo].forEach(function (e) { e.innerHTML = ''; });
     gsap.set([track, L_stars, L_ghost, L_sky], { clearProps: 'transform' });
     chaps.forEach(function (c) { c.style.cssText = ''; });
-    sec.querySelectorAll('.jr-rev, .jr-year, .jr-ch').forEach(function (e) { e.style.cssText = ''; });
+    sec.querySelectorAll('.jr-rev, .jr-year, .jr-ch, .jr-obj, .jr-logo').forEach(function (e) { e.style.cssText = ''; });
   }
 
   function build() {
@@ -236,6 +236,26 @@
         tl.fromTo(labels[i], { opacity: 0 }, { opacity: .9, duration: .03 }, Math.max(0, pS[i] - .035));
       }
       gsap.fromTo(halos, { scale: 1, opacity: .45, transformOrigin: '50% 50%' }, { scale: 2.8, opacity: 0, duration: 1.9, repeat: -1, ease: 'power1.out', stagger: .3 });
+
+      /* milestone objects: transparent 3D props that pop in with each chapter */
+      var OBJ = { 1: 'obj1', 2: 'obj2', 3: 'obj3', 4: 'obj4', 5: 'obj5' }, ALT = { 1: 'Laptop with graduation cap and notebooks', 2: 'Magnifying glass over data spheres with a shield', 3: 'Stylus drawing a wireframe next to a camera', 4: 'Yellow armchair with a phone, balloons and a CN Tower', 5: 'Paper plane leaving a dotted trail' };
+      chaps.forEach(function (ch, i2) {
+        if (!OBJ[i2]) return;
+        var o = ch.querySelector('.jr-obj');
+        if (!o) {
+          o = document.createElement('div'); o.className = 'jr-obj jr-o' + i2; o.setAttribute('aria-hidden', 'true');
+          var im = document.createElement('img'); im.src = 'assets/vienna/journey/' + OBJ[i2] + '.png'; im.alt = ''; im.decoding = 'async'; im.draggable = false; o.appendChild(im); ch.appendChild(o);
+          if (i2 === 4) {
+            var org = ch.querySelector('.jr-org');
+            if (org && !org.querySelector('.jr-logo')) { var lg = document.createElement('img'); lg.className = 'jr-logo'; lg.src = 'assets/vienna/journey/leons-logo.png'; lg.alt = "Leon's"; lg.draggable = false; org.appendChild(lg); }
+          }
+        }
+        var a = pAtX(Xs[i2] - .42 * vw), b = pAtX(Xs[i2] - .1 * vw), dur = Math.max(.01, b - a);
+        tl.fromTo(o, { scale: 0, rotation: -16, autoAlpha: 0, transformOrigin: '50% 60%' }, { scale: 1, rotation: 0, autoAlpha: 1, duration: dur, ease: 'back.out(1.7)' }, a + dur * .35);
+        var lgo = ch.querySelector('.jr-logo');
+        if (lgo) tl.fromTo(lgo, { scale: 0, rotation: 10, autoAlpha: 0, transformOrigin: '0% 50%' }, { scale: 1, rotation: 0, autoAlpha: 1, duration: dur * .8, ease: 'back.out(2.2)' }, a + dur * .7);
+        gsap.to(o.firstChild, { y: -12, rotation: 'random(-2.5,2.5)', duration: 'random(2.6,3.4)', repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      });
 
       /* chapters in / out */
       chaps.forEach(function (ch, i2) {

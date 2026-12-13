@@ -244,10 +244,10 @@
         var o = ch.querySelector('.jr-obj');
         if (!o) {
           o = document.createElement('div'); o.className = 'jr-obj jr-o' + i2; o.setAttribute('aria-hidden', 'true');
-          var im = document.createElement('img'); im.src = 'assets/vienna/journey/' + OBJ[i2] + '.png'; im.alt = ''; im.decoding = 'async'; im.draggable = false; o.appendChild(im); ch.appendChild(o);
+          var im = document.createElement('img'); im.src = 'assets/vienna/journey/' + OBJ[i2] + '.png?v=3'; im.alt = ''; im.decoding = 'async'; im.draggable = false; o.appendChild(im); ch.appendChild(o);
           if (i2 === 4) {
             var org = ch.querySelector('.jr-org');
-            if (org && !org.querySelector('.jr-logo')) { var lg = document.createElement('img'); lg.className = 'jr-logo'; lg.src = 'assets/vienna/journey/leons-logo.png'; lg.alt = "Leon's"; lg.draggable = false; org.appendChild(lg); }
+            if (org && !org.querySelector('.jr-logo')) { var lg = document.createElement('img'); lg.className = 'jr-logo'; lg.src = 'assets/vienna/journey/leons-logo.png?v=3'; lg.alt = "Leon's"; lg.draggable = false; org.appendChild(lg); }
           }
         }
         var a = pAtX(Xs[i2] - .42 * vw), b = pAtX(Xs[i2] - .1 * vw), dur = Math.max(.01, b - a);

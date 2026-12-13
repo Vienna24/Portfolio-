@@ -1,7 +1,7 @@
 /* Quick-nav dock: jump to any homepage section, tracks the active one */
 (function(){
   var page=document.querySelector('.page');if(!page)return;
-  var S=[['Intro','.section-hero'],['About','.section-about'],['Showcase','.section-slider-showcase'],['Work','.section-projects'],['Services','.section-services'],['Journey','.section-journey'],['Praise','.section-testimonials'],['FAQ','.section-faq']];
+  var S=[['Intro','.section-hero'],['About','.section-about'],['Work','.section-projects'],['Services','.section-services'],['Journey','.section-journey'],['Praise','.section-testimonials'],['FAQ','.section-faq']];
   S=S.map(function(s){return{n:s[0],el:document.querySelector(s[1])}}).filter(function(s){return s.el});
   var pad=function(i){return (i<9?'0':'')+(i+1)};
   var nav=document.createElement('nav');nav.className='qn';nav.setAttribute('aria-label','Quick links');
@@ -20,7 +20,7 @@
     var y=null;
     try{if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){if(y===null&&(t.trigger===s.el||t.pin===s.el)&&t.pin)y=t.start})}}catch(e){}
     if(y===null)y=s.el.getBoundingClientRect().top+page.scrollTop;
-    return Math.max(0,Math.round(y));
+    if(!(s.el.className||'').match(/journey|hero/))y-=70;return Math.max(0,Math.round(y));
   }
   function go(i){
     var y=i<0?0:targetY(S[i]);nav.classList.remove('open');pill.setAttribute('aria-expanded','false');

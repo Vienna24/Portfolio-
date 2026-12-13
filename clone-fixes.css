@@ -197,3 +197,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media screen and (max-width: 767px) { .hero-meta { grid-template-columns: 1fr !important; width: 92vw !important; } .hm-c { text-align: center !important; justify-self: center; } }
 @media screen and (max-width: 767px) { .section-hero .hero-text { gap: 0 6px !important; } .section-hero .hero-text .hero-pill { height: 30px; padding: 0 10px !important; } .section-hero .hero-text .hero-pill, .section-hero .hero-text .hero-pill-text { font-size: 11px !important; white-space: nowrap; } }
 @media screen and (max-width: 400px) { .section-hero .hero-text { width: 98vw !important; gap: 0 4px !important; } .section-hero .hero-text .hero-pill { padding: 0 8px !important; } .section-hero .hero-text .hero-pill, .section-hero .hero-text .hero-pill-text { font-size: 10px !important; } }
+
+/* ===== Hero playground ===== */
+.hp-live .hero-line-mask, .hp-live .hero-text h1, .hp-live .hero-text { overflow: visible !important; }
+.hp-w { display: inline-block; white-space: nowrap; }
+.hp-c { display: inline-block; will-change: transform; cursor: default; transform-origin: 50% 80%; user-select: none; -webkit-user-select: none; }
+.hp-glow { position: absolute; left: 0; top: 0; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s; z-index: 0; background: radial-gradient(circle, rgba(184,240,74,.55) 0%, rgba(255,122,89,.18) 38%, rgba(217,204,245,0) 68%); filter: blur(6px); }
+.hp-pill { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.hp-pill.grab { cursor: grabbing; z-index: 9; }
+.section-hero .hero-text, .section-hero .hero-meta { position: relative; z-index: 2; }
+
+/* ===== Projects: five compact cards, organised in one row ===== */
+@media screen and (min-width: 992px) {
+  .projects-list { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 16px !important; padding: 0 20px; }
+  .project-name-text { font-size: clamp(15px, 1.35vw, 22px) !important; line-height: 1.1 !important; }
+  .project-detail-text { font-size: clamp(10px, .8vw, 13px) !important; }
+}
+@media screen and (min-width: 768px) and (max-width: 991px) { .projects-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; padding: 0 16px; } }

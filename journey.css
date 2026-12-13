@@ -159,3 +159,6 @@
   .jr-cta { margin-top: 14px; padding: 12px 20px; font-size: 14px; }
   .jr-hero { font-size: clamp(64px, 18vh, 130px); }
 }
+
+/* mobile: chapter content always clears the progress line */
+@media screen and (max-width: 767px) { .jr-hud-bar { top: 112px !important; } }

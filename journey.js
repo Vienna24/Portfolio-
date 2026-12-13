@@ -163,7 +163,7 @@
     var cw = mob ? .84 * vw : Math.min(.56 * vw, 780), ctop = (mob ? .155 : .17) * H;
     chaps.forEach(function (c, i2) {
       c.style.left = (Xs[i2] - lock * vw + .08 * vw) + 'px'; c.style.top = ctop + 'px'; c.style.width = cw + 'px';
-      var tmin = mob ? 112 : 150, ch = c.offsetHeight, area = baseY - (mob ? 70 : 100) - tmin;
+      var tmin = mob ? 148 : 150, ch = c.offsetHeight, area = baseY - (mob ? 70 : 100) - tmin;
       c.style.top = Math.max(tmin, tmin + (area - ch) * (mob ? .38 : .3)) + 'px';
     });
     /* hero letters */

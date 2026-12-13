@@ -89,3 +89,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media screen and (max-width: 991px) { .section-about { margin-top: -12svh; } }
 
 .project-logo { display: none !important; }
+
+/* Testimonials hidden until real quotes exist: delete this rule to bring the section back */
+.section-testimonials{display:none!important}

@@ -2,7 +2,7 @@
 (function(){
   var page=document.querySelector('.page');if(!page)return;
   var S=[['Intro','.section-hero'],['About','.section-about'],['Work','.section-projects'],['Services','.section-services'],['Journey','.section-journey'],['Praise','.section-testimonials'],['FAQ','.section-faq']];
-  S=S.map(function(s){return{n:s[0],el:document.querySelector(s[1])}}).filter(function(s){return s.el});
+  S=S.map(function(s){return{n:s[0],el:document.querySelector(s[1])}}).filter(function(s){return s.el&&s.el.offsetParent!==null});
   var pad=function(i){return (i<9?'0':'')+(i+1)};
   var nav=document.createElement('nav');nav.className='qn';nav.setAttribute('aria-label','Quick links');
   var arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>';

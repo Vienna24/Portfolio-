@@ -209,8 +209,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* ===== Projects: five compact cards, organised in one row ===== */
 @media screen and (min-width: 992px) {
-  .projects-list { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 16px !important; padding: 0 20px; }
+  .projects-list { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 20px !important; padding: 0 20px; }
   .project-name-text { font-size: clamp(15px, 1.35vw, 22px) !important; line-height: 1.1 !important; }
   .project-detail-text { font-size: clamp(10px, .8vw, 13px) !important; }
 }
-@media screen and (min-width: 768px) and (max-width: 991px) { .projects-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; padding: 0 16px; } }
+@media screen and (min-width: 768px) and (max-width: 991px) { .projects-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; padding: 0 16px; } }
